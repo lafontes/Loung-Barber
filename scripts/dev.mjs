@@ -1,7 +1,7 @@
 import '../build.mjs';
 import http from 'node:http';
 import {connect} from './local-db.mjs';
-import worker from '../dist/server/index.js';
+const {default:worker}=await import('../dist/server/index.js');
 const {DB}=connect('quadro.local.sqlite');
 const arg=(flag,fallback)=>process.argv.includes(flag)?process.argv[process.argv.indexOf(flag)+1]:fallback;
 const port=Number(arg('--port',process.env.PORT||3000));

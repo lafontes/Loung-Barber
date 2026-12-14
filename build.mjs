@@ -5,7 +5,7 @@ function collect(dir){
   for(const f of fs.readdirSync(dir,{withFileTypes:true})){
     const name=path.join(dir,f.name);
     if(f.isDirectory())collect(name);
-    else assets['/'+path.relative('public',name)]=fs.readFileSync(name).toString('base64');
+    else assets['/'+path.relative('public',name).split(path.sep).join('/')]=fs.readFileSync(name).toString('base64');
   }
 }
 collect('public');
